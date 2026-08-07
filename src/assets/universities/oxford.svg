@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" fill="none">
+  <!-- Oxford Crest Shield -->
+  <g transform="translate(15, 10)">
+    <path d="M 0 0 H 60 V 45 C 60 65 30 75 30 75 C 30 75 0 65 0 45 Z" fill="#002147"/>
+    <!-- Book with Dominus Illuminatio Mea -->
+    <path d="M 12 18 L 30 14 L 48 18 V 40 L 30 36 L 12 40 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5"/>
+    <!-- Three Gold Crowns -->
+    <path d="M 22 46 L 25 43 L 28 46 L 30 42 L 32 46 L 35 43 L 38 46 Z" fill="#D4AF37"/>
+    <path d="M 15 8 L 17 6 L 19 8 L 21 5 L 23 8 L 25 6 L 27 8 Z" fill="#D4AF37"/>
+    <path d="M 33 8 L 35 6 L 37 8 L 39 5 L 41 8 L 43 6 L 45 8 Z" fill="#D4AF37"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="95" y="44" fill="#002147" font-family="'Times New Roman', Georgia, serif" font-weight="bold" font-size="20" letter-spacing="2">UNIVERSITY OF</text>
+  <text x="95" y="68" fill="#002147" font-family="'Times New Roman', Georgia, serif" font-weight="900" font-size="24" letter-spacing="3">OXFORD</text>
+</svg>

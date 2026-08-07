@@ -1,0 +1,206 @@
+import { Handshake, Building2, Award, Shield, FileCheck, Plane } from 'lucide-react';
+
+export const topDestinations = [
+  { name: 'USA', code: 'us', universities: '4500+ Universities', image: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f04?w=500&h=300&fit=crop' },
+  { name: 'Canada', code: 'ca', universities: '200+ Universities', image: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=500&h=300&fit=crop' },
+  { name: 'UK', code: 'gb', universities: '150+ Universities', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop' },
+  { name: 'Australia', code: 'au', universities: '80+ Universities', image: 'https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=500&h=300&fit=crop' },
+  { name: 'Germany', code: 'de', universities: '90+ Universities', image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&h=300&fit=crop' },
+  { name: 'Poland', code: 'pl', universities: '50+ Universities', image: 'https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&h=300&fit=crop' },
+  { name: 'New Zealand', code: 'nz', universities: '30+ Universities', image: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=500&h=300&fit=crop' },
+];
+
+export const allCountries = [
+  ...topDestinations,
+  { name: 'Italy', code: 'it', universities: '70+ Universities', image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=500&h=300&fit=crop' },
+  { name: 'France', code: 'fr', universities: '60+ Universities', image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop' },
+  { name: 'Spain', code: 'es', universities: '55+ Universities', image: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=500&h=300&fit=crop' },
+  { name: 'Switzerland', code: 'ch', universities: '25+ Universities', image: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=500&h=300&fit=crop' },
+  { name: 'Netherlands', code: 'nl', universities: '40+ Universities', image: 'https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?w=500&h=300&fit=crop' },
+  { name: 'Sweden', code: 'se', universities: '35+ Universities', image: 'https://images.unsplash.com/photo-1509356843151-3e7d96241e11?w=500&h=300&fit=crop' },
+  { name: 'Ireland', code: 'ie', universities: '30+ Universities', image: 'https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?w=500&h=300&fit=crop' },
+  { name: 'Austria', code: 'at', universities: '35+ Universities', image: 'https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=500&h=300&fit=crop' },
+  { name: 'Finland', code: 'fi', universities: '25+ Universities', image: 'https://images.unsplash.com/photo-1538332576228-eb5b4c4de6f5?w=500&h=300&fit=crop' },
+  { name: 'Norway', code: 'no', universities: '20+ Universities', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500&h=300&fit=crop' },
+  { name: 'Czech Republic', code: 'cz', universities: '30+ Universities', image: 'https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&h=300&fit=crop' },
+  { name: 'Hungary', code: 'hu', universities: '25+ Universities', image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=500&h=300&fit=crop' },
+  { name: 'Malta', code: 'mt', universities: '20+ Universities', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=500&h=300&fit=crop' },
+  { name: 'Latvia', code: 'lv', universities: '25+ Universities', image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&h=300&fit=crop' },
+  { name: 'Lithuania', code: 'lt', universities: '30+ Universities', image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&h=300&fit=crop' },
+  { name: 'Singapore', code: 'sg', universities: '15+ Universities', image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=500&h=300&fit=crop' },
+  { name: 'Dubai (UAE)', code: 'ae', universities: '40+ Universities', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&h=300&fit=crop' },
+  { name: 'Cyprus', code: 'cy', universities: '15+ Universities', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=500&h=300&fit=crop' },
+  { name: 'Georgia', code: 'ge', universities: '15+ Universities', image: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=500&h=300&fit=crop' },
+  { name: 'Uzbekistan', code: 'uz', universities: '10+ Universities', image: 'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=500&h=300&fit=crop' },
+];
+
+export const servicesList = [
+  {
+    id: 'counselling',
+    icon: Handshake,
+    step: '01',
+    title: 'Profile Evaluation & Counselling',
+    desc: 'One-on-one expert session to evaluate your academic profile, career goals, and recommend the best countries.',
+    badge: '100% Free',
+    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    features: ['Academic Profile Audit', 'Career Goal Mapping', 'Country Preference Analysis'],
+  },
+  {
+    id: 'shortlisting',
+    icon: Building2,
+    step: '02',
+    title: 'University & Course Shortlisting',
+    desc: 'Unbiased shortlisting of top-ranked global universities matching your budget and admission chances.',
+    badge: 'Customized',
+    badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
+    features: ['Rankings & ROI Comparison', 'Tuition & Living Cost Analysis', 'Intake Timeline Planning'],
+  },
+  {
+    id: 'applications',
+    icon: FileCheck,
+    step: '03',
+    title: 'SOP, LOR & Application Prep',
+    desc: 'Professional drafting and editing of Statement of Purpose (SOP), Recommendation Letters, and resumes.',
+    badge: 'High Impact',
+    badgeColor: 'bg-purple-50 text-[#5825da] border-purple-200',
+    features: ['Customized SOP Drafting', 'Resume Formatting', 'Document Verification'],
+  },
+  {
+    id: 'scholarships',
+    icon: Award,
+    step: '04',
+    title: 'Scholarship & Loan Guidance',
+    desc: 'Assistance in discovering international merit scholarships and hassle-free education loan approvals.',
+    badge: 'Max Savings',
+    badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
+    features: ['Merit Scholarship Filing', 'Bank Loan Tie-ups', 'Financial Proof Prep'],
+  },
+  {
+    id: 'visa',
+    icon: Shield,
+    step: '05',
+    title: '100% Visa Filing & Mock Interviews',
+    desc: 'Comprehensive visa documentation filing and mock embassy interview sessions with a 99% success rate.',
+    badge: '99% Success',
+    badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
+    features: ['Embassy File Preparation', 'Mock Visa Interviews', 'Financial Audit Checklist'],
+  },
+  {
+    id: 'predeparture',
+    icon: Plane,
+    step: '06',
+    title: 'Pre-Departure & Accommodation',
+    desc: 'Complete support for flight bookings, foreign exchange (Forex), student housing, and airport pickup.',
+    badge: 'Full Support',
+    badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    features: ['Student Housing Setup', 'Forex & Travel Card', 'Airport Pickup Assistance'],
+  },
+];
+
+export const testimonials = [
+  {
+    name: 'Priya Sharma',
+    uni: 'University of Toronto, Canada',
+    countryCode: 'ca',
+    text: 'Videsh Consultz guided me at every step of my journey. Today, I am studying at my dream university in Canada.'
+  },
+  {
+    name: 'Rahul Verma',
+    uni: 'TU Munich, Germany',
+    countryCode: 'de',
+    text: 'I got admission to a top German university with a full tuition waiver thanks to the guidance from Videsh Consultz.'
+  },
+  {
+    name: 'Ananya Patel',
+    uni: 'University of Melbourne, Australia',
+    countryCode: 'au',
+    text: 'The team helped me navigate the complex visa process with ease. Now pursuing my dream degree in Melbourne!'
+  },
+];
+
+export const partnerUniversities = [
+  {
+    name: 'Harvard University',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-red-950 text-red-600',
+    logo: 'https://www.vectorlogo.zone/logos/harvard/harvard-icon.svg',
+  },
+  {
+    name: 'MIT',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-slate-900 text-red-500',
+    logo: 'https://www.vectorlogo.zone/logos/mit/mit-icon.svg',
+  },
+  {
+    name: 'University of Oxford',
+    code: 'gb',
+    country: 'UK',
+    color: 'bg-blue-950 text-blue-400',
+    logo: 'https://www.vectorlogo.zone/logos/oxford/oxford-icon.svg',
+  },
+  {
+    name: 'University of Cambridge',
+    code: 'gb',
+    country: 'UK',
+    color: 'bg-red-900 text-amber-400',
+    logo: 'https://www.vectorlogo.zone/logos/cambridge/cambridge-icon.svg',
+  },
+  {
+    name: 'University of Toronto',
+    code: 'ca',
+    country: 'Canada',
+    color: 'bg-blue-900 text-blue-300',
+    logo: 'https://www.vectorlogo.zone/logos/utoronto/utoronto-icon.svg',
+  },
+  {
+    name: 'University of Melbourne',
+    code: 'au',
+    country: 'Australia',
+    color: 'bg-indigo-950 text-blue-400',
+    logo: 'https://www.vectorlogo.zone/logos/unimelb/unimelb-icon.svg',
+  },
+  {
+    name: 'NUS Singapore',
+    code: 'sg',
+    country: 'Singapore',
+    color: 'bg-amber-950 text-orange-500',
+    logo: 'https://www.vectorlogo.zone/logos/nus_edu/nus_edu-icon.svg',
+  },
+  {
+    name: 'Stanford University',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-red-950 text-emerald-600',
+    logo: 'https://www.vectorlogo.zone/logos/stanford/stanford-icon.svg',
+  },
+  {
+    name: 'Columbia University',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-sky-950 text-sky-400',
+    logo: 'https://www.vectorlogo.zone/logos/columbia/columbia-icon.svg',
+  },
+  {
+    name: 'UC Berkeley',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-blue-950 text-amber-400',
+    logo: 'https://www.vectorlogo.zone/logos/berkeley/berkeley-icon.svg',
+  },
+  {
+    name: 'New York University',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-purple-950 text-purple-400',
+    logo: 'https://www.vectorlogo.zone/logos/nyu/nyu-icon.svg',
+  },
+  {
+    name: 'Cornell University',
+    code: 'us',
+    country: 'USA',
+    color: 'bg-rose-950 text-rose-500',
+    logo: 'https://www.vectorlogo.zone/logos/cornell/cornell-icon.svg',
+  },
+];

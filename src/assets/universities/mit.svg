@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 90" fill="none">
+  <!-- MIT Official Red/Grey Blocks -->
+  <g transform="translate(10, 15)">
+    <rect x="0" y="0" width="14" height="60" fill="#A31F34"/>
+    <rect x="20" y="0" width="14" height="38" fill="#A31F34"/>
+    <rect x="40" y="0" width="14" height="60" fill="#A31F34"/>
+    <rect x="60" y="0" width="14" height="60" fill="#8B8D8F"/>
+    <rect x="80" y="0" width="34" height="14" fill="#A31F34"/>
+    <rect x="90" y="22" width="14" height="38" fill="#A31F34"/>
+  </g>
+  <!-- Full Name -->
+  <text x="140" y="40" fill="#A31F34" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="900" font-size="28" letter-spacing="1">MIT</text>
+  <text x="140" y="60" fill="#555555" font-family="Arial, sans-serif" font-weight="bold" font-size="10" letter-spacing="1">Mass. Inst. of Tech.</text>
+</svg>

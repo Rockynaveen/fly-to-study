@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" fill="none">
+  <!-- Toronto Royal Blue Shield -->
+  <g transform="translate(15, 10)">
+    <path d="M 0 0 H 60 V 45 C 60 65 30 75 30 75 C 30 75 0 65 0 45 Z" fill="#002A5C"/>
+    <!-- Tree & Books emblem -->
+    <path d="M 30 15 L 42 35 H 18 Z" fill="#FFFFFF"/>
+    <path d="M 30 25 L 38 40 H 22 Z" fill="#002A5C"/>
+    <rect x="22" y="48" width="16" height="10" fill="#FFFFFF" rx="1"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="95" y="44" fill="#002A5C" font-family="Georgia, serif" font-weight="bold" font-size="18" letter-spacing="2">UNIVERSITY OF</text>
+  <text x="95" y="68" fill="#002A5C" font-family="Georgia, serif" font-weight="900" font-size="24" letter-spacing="3">TORONTO</text>
+</svg>
