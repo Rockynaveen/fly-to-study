@@ -124,22 +124,22 @@ export function UniversityPartners() {
           </div>
         </div>
 
-        {/* Marquee Ticker Container with 100% Visible Inline SVGs */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-xs relative overflow-hidden group">
+        {/* Marquee Ticker Container with 3D Floating Glass Perspective */}
+        <div className="bg-white/80 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-[#5825da]/5 relative overflow-hidden group">
           
           {/* Gradient Fades on Left & Right */}
-          <div className="absolute top-0 bottom-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute top-0 bottom-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
 
-          <div className="flex overflow-hidden w-full">
+          <div className="flex overflow-hidden w-full py-2">
             {/* Ticker Row 1 */}
-            <div className="flex shrink-0 animate-ticker gap-16 sm:gap-24 items-center">
+            <div className="flex shrink-0 animate-ticker gap-12 sm:gap-16 items-center">
               {partners.map((u, i) => {
                 const RenderSvg = u.render;
                 return (
                   <div
                     key={`${u.name}-${i}`}
-                    className="flex items-center justify-center shrink-0 cursor-pointer hover:scale-110 transition-transform"
+                    className="flex items-center justify-center shrink-0 cursor-pointer p-4 bg-slate-50/80 hover:bg-white rounded-2xl border border-slate-100 hover:border-[#5825da]/30 shadow-xs hover:shadow-lg hover:scale-105 transition-all duration-300 group/partner"
                   >
                     <RenderSvg />
                   </div>
@@ -148,13 +148,13 @@ export function UniversityPartners() {
             </div>
 
             {/* Ticker Row 2 (Duplicate for Seamless Loop) */}
-            <div className="flex shrink-0 animate-ticker gap-16 sm:gap-24 items-center" aria-hidden="true">
+            <div className="flex shrink-0 animate-ticker gap-12 sm:gap-16 items-center" aria-hidden="true">
               {partners.map((u, i) => {
                 const RenderSvg = u.render;
                 return (
                   <div
                     key={`dup-${u.name}-${i}`}
-                    className="flex items-center justify-center shrink-0 cursor-pointer hover:scale-110 transition-transform"
+                    className="flex items-center justify-center shrink-0 cursor-pointer p-4 bg-slate-50/80 hover:bg-white rounded-2xl border border-slate-100 hover:border-[#5825da]/30 shadow-xs hover:shadow-lg hover:scale-105 transition-all duration-300 group/partner"
                   >
                     <RenderSvg />
                   </div>

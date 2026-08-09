@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { CountUp } from "./CountUp";
+import { InteractiveGlobe } from "./3d/InteractiveGlobe";
 
 export function Hero() {
   return (
@@ -151,10 +152,20 @@ export function Hero() {
               </div>
             </motion.div>
 
-          </motion.div>
+            </motion.div>
 
+            {/* RIGHT 3D GLOBE COLUMN (6 cols) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, x: 30 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 relative z-20 flex items-center justify-center min-h-[480px]"
+            >
+              <InteractiveGlobe />
+            </motion.div>
+
+          </div>
         </div>
-      </div>
-    </section>
-  );
+      </section>
+    );
 }

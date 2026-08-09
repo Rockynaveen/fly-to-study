@@ -14,6 +14,8 @@ import { ContactUsPage } from './components/ContactUsPage';
 import { Gallery } from './components/Gallery';
 import { ProcessSection } from './components/ProcessSection';
 import { FAQ } from './components/FAQ';
+import { InteractiveBackground } from './components/ui/InteractiveBackground';
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'about' | 'contact'>('home');
 
@@ -23,7 +25,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fe]">
+    <div className="min-h-screen bg-[#f8f9fe] relative overflow-x-hidden">
+      <InteractiveBackground />
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
 
       {currentPage === 'home' ? (
