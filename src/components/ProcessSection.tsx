@@ -112,17 +112,17 @@ export function ProcessSection() {
           </div>
 
           {/* Grid of Step Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 relative z-10 items-stretch">
             {steps.map((step, idx) => {
               const Icon = step.icon;
               const isActive = activeStep === idx;
 
               return (
-                <Tilt3DCard key={step.number}>
+                <Tilt3DCard key={step.number} className="h-full">
                   <div
                     onClick={() => setActiveStep(idx)}
                     onMouseEnter={() => setActiveStep(idx)}
-                    className={`cursor-pointer h-full bg-white rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between relative group ${
+                    className={`cursor-pointer h-full min-h-[260px] sm:min-h-[285px] bg-white rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between relative group ${
                       isActive
                         ? 'border-[#5825da] shadow-xl shadow-[#5825da]/15 -translate-y-2 ring-2 ring-[#5825da]/20'
                         : 'border-slate-200/80 hover:border-[#5825da]/40 hover:-translate-y-1 shadow-xs'

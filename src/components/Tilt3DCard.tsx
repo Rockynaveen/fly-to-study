@@ -44,7 +44,7 @@ export function Tilt3DCard({ children, className = '', onClick }: Tilt3DCardProp
       style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
       className={`will-change-transform ${className}`}
     >
-      <div style={{ transform: 'translateZ(20px)' }}>
+      <div className="h-full" style={{ transform: 'translateZ(20px)' }}>
         {children}
       </div>
     </motion.div>
