@@ -35,6 +35,7 @@ export default function App() {
           <WhyChooseUsBanner />
 
           <Testimonials />
+          <FAQ />
           <Gallery />
           <UniversityPartners />
           <ContactBanner />

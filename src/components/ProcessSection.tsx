@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ShieldCheck,
   Plane,
-  Sparkles,
   ArrowRight
 } from 'lucide-react';
 import { Section } from './Section';
