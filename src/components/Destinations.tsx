@@ -1,121 +1,119 @@
-import { Plane, ArrowRight } from 'lucide-react';
-import { allCountries } from '../data/siteData';
-import { Section } from './Section';
-import { Tilt3DCard } from './Tilt3DCard';
+import { ArrowUpRight } from 'lucide-react';
 
 export function Destinations() {
+  const destinations = [
+    {
+      code: '01 · UK',
+      name: 'United Kingdom',
+      flag: '🇬🇧',
+      highlight: "1-year master's degrees",
+      intakes: 'Jan & Sept Intakes',
+      benefit: 'Graduate Route 2-Year Post-Study Visa',
+      desc: 'Short-duration degrees with high ROI across Russell Group universities.',
+    },
+    {
+      code: '02 · USA',
+      name: 'United States',
+      flag: '🇺🇸',
+      highlight: 'STEM OPT Extensions',
+      intakes: 'Fall & Spring Intakes',
+      benefit: 'F-1 Visa & TA/RA Assistantships',
+      desc: 'World-leading STEM programs with up to 3 years of post-study work authorization.',
+    },
+    {
+      code: '03 · CAN',
+      name: 'Canada',
+      flag: '🇨🇦',
+      highlight: 'PGWP Pathways',
+      intakes: 'Fall, Winter & Summer',
+      benefit: 'Co-op Programs & PR Routes',
+      desc: 'Top designated learning institutions with seamless post-graduation work permits.',
+    },
+    {
+      code: '04 · AUS',
+      name: 'Australia',
+      flag: '🇦🇺',
+      highlight: 'Post-Study Work Visa',
+      intakes: 'Feb & July Intakes',
+      benefit: 'Regional Scholarship Boosts',
+      desc: 'Group of Eight universities with extended post-study work rights and grants.',
+    },
+    {
+      code: '05 · DE',
+      name: 'Germany',
+      flag: '🇩🇪',
+      highlight: 'Zero Tuition Fees',
+      intakes: 'Winter & Summer Intakes',
+      benefit: 'Ausbildung & DAAD Funding',
+      desc: 'Public universities with 1,000+ English-taught technical programs.',
+    },
+  ];
+
   return (
-    <Section id="destinations" className="py-12 bg-white relative overflow-hidden">
-      <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12">
-          <div>
-            <p className="text-[#5825da] text-xs font-bold tracking-widest uppercase mb-2 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#5825da] animate-ping" />
-              TOP STUDY DESTINATIONS
-            </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight flex items-center gap-2">
-              Choose Your Dream Destination
+    <section id="destinations" className="py-24 bg-bg-deep text-cream border-t border-muted/10 relative">
+      <div className="max-w-7xl mx-auto px-6">
+        
+        {/* Header Row */}
+        <div className="flex justify-between items-end flex-wrap gap-10 mb-16">
+          <div className="max-w-xl space-y-3">
+            <span className="text-xs font-semibold text-gold tracking-widest uppercase">
+              GLOBAL DESTINATIONS
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-light text-cream leading-tight">
+              Five runways out of India, mapped in gold.
             </h2>
-            <div className="flex items-center gap-2 mt-2">
-              <span className="h-0.5 w-16 bg-gradient-to-r from-[#5825da] to-transparent rounded-full" />
-              <Plane className="w-4 h-4 text-[#5825da] -rotate-12" />
-            </div>
           </div>
 
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 text-[#5825da] font-bold text-sm hover:underline group"
-          >
-            <span>View All Countries</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+          <p className="text-muted text-sm sm:text-base max-w-md leading-relaxed font-body">
+            Each arc on the globe above is a route our students actually flew — followed by our team from offer letter to arrivals hall.
+          </p>
         </div>
-      </div>
 
-      {/* Edge Fades */}
-      <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-      <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
-      {/* Infinite Continuous Marquee */}
-      <div className="flex overflow-hidden group py-4">
-        <div className="flex shrink-0 animate-ticker gap-6 items-center">
-          {allCountries.map((c, i) => (
-            <Tilt3DCard key={`${c.name}-${i}`} className="w-56 sm:w-64 shrink-0">
-              <a
-                href="#contact"
-                className="block group/card bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#5825da]/40 transition-all duration-300 relative"
-              >
-                {/* Image header */}
-                <div className="h-36 bg-slate-100 relative overflow-hidden">
-                  <img
-                    src={c.image || `https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&h=300&fit=crop`}
-                    alt={c.name}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&h=300&fit=crop';
-                    }}
-                    className="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
-                  
-                  {/* Flag badge top left */}
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md p-1 flex items-center justify-center border border-white">
-                    <img src={`https://flagcdn.com/w80/${c.code}.png`} alt={`${c.name} flag`} className="w-6 h-auto rounded-full" />
-                  </div>
+        {/* 5-Column Grid with Hairline Dividers */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-muted/10 border border-muted/10 bg-bg-deep rounded-2xl overflow-hidden">
+          {destinations.map((item) => (
+            <div
+              key={item.code}
+              className="p-8 hover:bg-bg-mid transition-colors duration-300 flex flex-col justify-between group relative"
+            >
+              <div>
+                {/* Number Code & Flag */}
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-xs font-mono text-gold font-semibold uppercase tracking-wider">
+                    {item.code}
+                  </span>
+                  <span className="text-2xl">{item.flag}</span>
                 </div>
 
-                {/* Details */}
-                <div className="p-4 flex items-center justify-between">
-                  <div>
-                    <h3 className="font-extrabold text-slate-900 text-base group-hover/card:text-[#5825da] transition-colors">{c.name}</h3>
-                    <p className="text-slate-500 text-xs font-semibold">{c.universities}</p>
-                  </div>
-                  {/* Circle button */}
-                  <div className="w-8 h-8 rounded-full bg-[#5825da] text-white flex items-center justify-center group-hover/card:scale-110 transition-all">
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
+                {/* Name */}
+                <h3 className="font-display font-medium text-2xl text-cream group-hover:text-gold transition-colors mb-3">
+                  {item.name}
+                </h3>
+
+                {/* Highlights */}
+                <div className="space-y-2 mb-6">
+                  <span className="inline-block text-[11px] font-semibold text-teal bg-teal/10 px-2.5 py-1 rounded-full border border-teal/20">
+                    {item.highlight}
+                  </span>
+                  <p className="text-xs text-muted font-medium">{item.intakes}</p>
                 </div>
-              </a>
-            </Tilt3DCard>
+
+                <p className="text-xs text-muted leading-relaxed font-body">
+                  {item.desc}
+                </p>
+              </div>
+
+              {/* Arrow Link */}
+              <div className="pt-8 mt-8 border-t border-muted/10 flex items-center justify-between text-xs font-semibold text-gold">
+                <span>{item.benefit}</span>
+                <ArrowUpRight className="w-4 h-4 text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </div>
+
+            </div>
           ))}
         </div>
 
-        <div className="flex shrink-0 animate-ticker gap-6 items-center" aria-hidden="true">
-          {allCountries.map((c, i) => (
-            <Tilt3DCard key={`${c.name}-dup-${i}`} className="w-56 sm:w-64 shrink-0">
-              <a
-                href="#contact"
-                className="block group/card bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#5825da]/40 transition-all duration-300 relative"
-              >
-                <div className="h-36 bg-slate-100 relative overflow-hidden">
-                  <img
-                    src={c.image || `https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&h=300&fit=crop`}
-                    alt={c.name}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1541849546-216549ae216d?w=500&h=300&fit=crop';
-                    }}
-                    className="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md p-1 flex items-center justify-center border border-white">
-                    <img src={`https://flagcdn.com/w80/${c.code}.png`} alt={`${c.name} flag`} className="w-6 h-auto rounded-full" />
-                  </div>
-                </div>
-
-                <div className="p-4 flex items-center justify-between">
-                  <div>
-                    <h3 className="font-extrabold text-slate-900 text-base group-hover/card:text-[#5825da] transition-colors">{c.name}</h3>
-                    <p className="text-slate-500 text-xs font-semibold">{c.universities}</p>
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-[#5825da] text-white flex items-center justify-center group-hover/card:scale-110 transition-all">
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </div>
-              </a>
-            </Tilt3DCard>
-          ))}
-        </div>
       </div>
-    </Section>
+    </section>
   );
 }

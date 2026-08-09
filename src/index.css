@@ -1,25 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Poppins", system-ui, sans-serif;
-  --font-serif: "Lora", serif;
-  --color-brand-purple: #5825da;
-  --color-brand-purple-dark: #4319b8;
-  --color-brand-purple-light: #6c3ce9;
-  --color-brand-[#6c3ce9]: #6c3ce9;
-  --color-brand-bg: #f8f9fe;
-  --color-brand-card: #ffffff;
+  --color-bg-deep: #070B18;
+  --color-bg-mid: #101A33;
+  --color-gold: #F4B942;
+  --color-teal: #3ED9C5;
+  --color-cream: #F4F1EA;
+  --color-muted: #93A0C2;
+  --color-dot: #3A4C7A;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
 }
 
 html {
   font-size: 92%;
   scroll-behavior: smooth;
+  background-color: #070B18;
+  color: #F4F1EA;
 }
 
 body {
-  font-family: "Poppins", system-ui, sans-serif;
-  background-color: #f8f9fe;
-  color: #1e1b4b;
+  font-family: "Inter", sans-serif;
+  background-color: #070B18;
+  color: #F4F1EA;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

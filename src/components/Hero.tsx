@@ -1,159 +1,99 @@
-import {
-  ArrowRight,
-  Globe,
-  Building2,
-  Shield,
-  Clock,
-  Plane,
-} from "lucide-react";
-import { motion } from "framer-motion";
-import { CountUp } from "./CountUp";
+import { ArrowRight } from 'lucide-react';
+import { GlobeCanvas } from './GlobeCanvas';
 
 export function Hero() {
+  const handleScrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative overflow-hidden bg-[#f0ebff] min-h-screen flex items-center pt-24 sm:pt-28 pb-6">
-      {/* Full 100vh Height Right Artwork */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 1.05 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="absolute top-12 right-0 bottom-0 w-full lg:w-[62%] pointer-events-none flex items-end justify-end overflow-hidden"
-      >
-        <img
-          src="/hero-image.png"
-          alt="Global Education Endless Opportunities"
-          className="h-full w-full object-cover object-right-bottom"
-        />
-        {/* Horizontal gradient overlay blending only the extreme left edge */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f0ebff] via-[#f0ebff]/10 to-transparent" />
-      </motion.div>
+    <section id="hero" className="h-screen w-full relative overflow-hidden bg-bg-deep flex items-center">
+      
+      {/* 1. 3D R3F Hero Globe Canvas (z-0) */}
+      <div className="absolute inset-0 z-0">
+        <GlobeCanvas />
+      </div>
 
-      <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-6 items-center">
+      {/* 2. Gradient Vignette Overlay (z-10, pointer-events-none) */}
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-bg-deep via-bg-deep/60 to-transparent pointer-events-none" />
 
-          {/* LEFT CONTENT COLUMN (6 cols) */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-3 py-1"
-          >
+      {/* 3. Hero Copy Column (z-20) */}
+      <div className="max-w-7xl w-full mx-auto px-6 relative z-20 pt-20">
+        <div className="max-w-2xl space-y-6">
+          
+          {/* Eyebrow */}
+          <div className="inline-flex items-center gap-3">
+            <span className="h-0.5 w-8 bg-teal rounded-full" />
+            <span className="text-xs font-semibold text-teal tracking-[0.25em] uppercase font-body">
+              OVERSEAS EDUCATION, CHARTED
+            </span>
+          </div>
 
-            {/* Pill Badge */}
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-[#5825da]/10 border border-[#5825da]/20 px-3.5 py-1.5 rounded-full text-[#5825da] text-xs font-bold tracking-wide uppercase"
+          {/* Headline (font-display: Fraunces) */}
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-light text-cream leading-[1.12] tracking-tight">
+            Your runway to the world's{' '}
+            <em className="italic font-normal text-gold">best</em>{' '}
+            universities
+          </h1>
+
+          {/* Subcopy */}
+          <p className="text-muted text-base sm:text-lg max-w-md font-body font-normal leading-relaxed">
+            From your first shortlist to the day you land — we plot the course through admissions, visas, and scholarships across 25+ countries.
+          </p>
+
+          {/* Two CTAs */}
+          <div className="flex flex-wrap items-center gap-5 pt-4">
+            <a
+              href="#destinations"
+              onClick={(e) => handleScrollToSection(e, '#destinations')}
+              className="inline-flex items-center justify-center bg-gold text-bg-deep font-body font-semibold text-sm px-8 py-3.5 rounded-full hover:bg-gold/90 transition-all hover:scale-105 shadow-[0_0_25px_rgba(244,185,66,0.3)] focus-visible:outline-none focus-visible:ring-2 ring-gold"
             >
-              <Plane className="w-3.5 h-3.5 -rotate-12" />
-              <span>India's #1 Overseas Education Partner</span>
-            </motion.div>
+              Plan My Flight Path
+            </a>
 
-            {/* Headline */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-[1.15] tracking-tight"
+            <a
+              href="#visa"
+              onClick={(e) => handleScrollToSection(e, '#visa')}
+              className="group inline-flex items-center gap-2 text-cream font-body text-sm font-semibold hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 ring-gold rounded-md px-2 py-1"
             >
-              Fly To Study <br />
-              <span className="bg-gradient-to-r from-[#5825da] via-[#6c3ce9] to-[#4319b8] bg-clip-text text-transparent">
-                Dream • Learn • Achieve
-              </span>
-            </motion.h1>
-
-            {/* Paragraph */}
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl font-normal"
-            >
-              Your gateway to top international universities. We offer personalized counselling, 100% visa assistance, scholarship guidance & end-to-end support for your dream education abroad.
-            </motion.p>
-
-            {/* Action Buttons */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="flex flex-wrap items-center gap-3 pt-2"
-            >
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-[#5825da] hover:bg-[#461bc2] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all hover:scale-105 shadow-md hover:shadow-lg"
-              >
-                <span>Book Free Counselling</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#destinations"
-                className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm px-6 py-3.5 rounded-xl border border-slate-200 transition-all hover:scale-105 shadow-xs"
-              >
-                <span>Explore Countries</span>
-              </a>
-            </motion.div>
-
-            {/* Bottom 4-Column Quick Stats Row */}
-            <motion.div 
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200/80"
-            >
-              <div className="flex items-center gap-2.5 group hover:-translate-y-0.5 transition-transform">
-                <div className="w-9 h-9 rounded-xl bg-[#5825da]/10 flex items-center justify-center shrink-0 group-hover:bg-[#5825da] transition-colors">
-                  <Globe className="w-4 h-4 text-[#5825da] group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">
-                    <CountUp end={25} suffix="+" duration={1800} />
-                  </p>
-                  <p className="text-slate-500 text-[11px] font-medium">Countries</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 group hover:-translate-y-0.5 transition-transform">
-                <div className="w-9 h-9 rounded-xl bg-[#5825da]/10 flex items-center justify-center shrink-0 group-hover:bg-[#5825da] transition-colors">
-                  <Building2 className="w-4 h-4 text-[#5825da] group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">
-                    <CountUp end={1000} suffix="+" duration={2000} />
-                  </p>
-                  <p className="text-slate-500 text-[11px] font-medium">Universities</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 group hover:-translate-y-0.5 transition-transform">
-                <div className="w-9 h-9 rounded-xl bg-[#5825da]/10 flex items-center justify-center shrink-0 group-hover:bg-[#5825da] transition-colors">
-                  <Shield className="w-4 h-4 text-[#5825da] group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">
-                    <CountUp end={10000} suffix="+" duration={2200} /> Visas
-                  </p>
-                  <p className="text-slate-500 text-[11px] font-medium">99% Success Rate</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 group hover:-translate-y-0.5 transition-transform">
-                <div className="w-9 h-9 rounded-xl bg-[#5825da]/10 flex items-center justify-center shrink-0 group-hover:bg-[#5825da] transition-colors">
-                  <Clock className="w-4 h-4 text-[#5825da] group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="font-extrabold text-slate-900 text-sm sm:text-base leading-tight tracking-tight">
-                    <CountUp end={15} suffix="+" duration={1800} /> Yrs
-                  </p>
-                  <p className="text-slate-500 text-[11px] font-medium">Excellence</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+              <span>See how it works</span>
+              <ArrowRight className="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
 
         </div>
       </div>
+
+      {/* 4. Bottom-Right Stat Strip (Hidden md:flex) */}
+      <div className="hidden md:flex absolute bottom-12 right-12 z-20 items-center gap-8 bg-bg-mid/80 backdrop-blur-md px-8 py-4 rounded-full border border-muted/10 shadow-2xl">
+        <div className="text-center">
+          <p className="font-display text-2xl font-semibold text-gold">25+</p>
+          <p className="text-[10px] font-bold text-muted uppercase tracking-widest mt-0.5">Countries</p>
+        </div>
+        <div className="h-8 w-px bg-muted/20" />
+        <div className="text-center">
+          <p className="font-display text-2xl font-semibold text-cream">12K</p>
+          <p className="text-[10px] font-bold text-muted uppercase tracking-widest mt-0.5">Students Flown</p>
+        </div>
+        <div className="h-8 w-px bg-muted/20" />
+        <div className="text-center">
+          <p className="font-display text-2xl font-semibold text-teal">98%</p>
+          <p className="text-[10px] font-bold text-muted uppercase tracking-widest mt-0.5">Visa Success</p>
+        </div>
+      </div>
+
+      {/* 5. Bottom-Left Scroll Cue */}
+      <div className="absolute bottom-10 left-6 z-20 flex flex-col items-center gap-3">
+        <div className="w-0.5 h-12 bg-gradient-to-b from-gold to-transparent rounded-full animate-pulse" />
+        <span className="text-[9px] font-bold text-muted uppercase tracking-[0.3em] rotate-90 origin-left translate-x-3">
+          SCROLL
+        </span>
+      </div>
+
     </section>
   );
 }
