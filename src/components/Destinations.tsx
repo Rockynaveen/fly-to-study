@@ -44,7 +44,7 @@ export function Destinations() {
             <Tilt3DCard key={`${c.name}-${i}`} className="w-56 sm:w-64 shrink-0">
               <a
                 href="#contact"
-                className="block group/card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl hover:border-[#5825da]/40 transition-all duration-300 relative"
+                className="block group/card bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#5825da]/40 transition-all duration-300 relative"
               >
                 {/* Image header */}
                 <div className="h-36 bg-slate-100 relative overflow-hidden">
@@ -59,7 +59,7 @@ export function Destinations() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
                   
                   {/* Flag badge top left */}
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md shadow-md p-1 flex items-center justify-center border border-white">
+                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md p-1 flex items-center justify-center border border-white">
                     <img src={`https://flagcdn.com/w80/${c.code}.png`} alt={`${c.name} flag`} className="w-6 h-auto rounded-full" />
                   </div>
                 </div>
@@ -71,7 +71,7 @@ export function Destinations() {
                     <p className="text-slate-500 text-xs font-semibold">{c.universities}</p>
                   </div>
                   {/* Circle button */}
-                  <div className="w-8 h-8 rounded-full bg-[#5825da] text-white flex items-center justify-center group-hover/card:scale-110 shadow-md group-hover/card:shadow-lg transition-all">
+                  <div className="w-8 h-8 rounded-full bg-[#5825da] text-white flex items-center justify-center group-hover/card:scale-110 transition-all">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -85,7 +85,7 @@ export function Destinations() {
             <Tilt3DCard key={`${c.name}-dup-${i}`} className="w-56 sm:w-64 shrink-0">
               <a
                 href="#contact"
-                className="block group/card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl hover:border-[#5825da]/40 transition-all duration-300 relative"
+                className="block group/card bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#5825da]/40 transition-all duration-300 relative"
               >
                 <div className="h-36 bg-slate-100 relative overflow-hidden">
                   <img
@@ -97,7 +97,7 @@ export function Destinations() {
                     className="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md shadow-md p-1 flex items-center justify-center border border-white">
+                  <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md p-1 flex items-center justify-center border border-white">
                     <img src={`https://flagcdn.com/w80/${c.code}.png`} alt={`${c.name} flag`} className="w-6 h-auto rounded-full" />
                   </div>
                 </div>
@@ -107,7 +107,7 @@ export function Destinations() {
                     <h3 className="font-extrabold text-slate-900 text-base group-hover/card:text-[#5825da] transition-colors">{c.name}</h3>
                     <p className="text-slate-500 text-xs font-semibold">{c.universities}</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-[#5825da] text-white flex items-center justify-center group-hover/card:scale-110 shadow-md group-hover/card:shadow-lg transition-all">
+                  <div className="w-8 h-8 rounded-full bg-[#5825da] text-white flex items-center justify-center group-hover/card:scale-110 transition-all">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
