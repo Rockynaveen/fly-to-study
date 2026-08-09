@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Send, CheckCircle, Award, CircleCheck, MessageCircle, User, Mail, Phone, ArrowRight } from 'lucide-react';
-import { FAQ } from './FAQ';
 import { allCountries } from '../data/siteData';
 import { Section } from './Section';
 
-export function ContactBanner({ showFAQ = true }: { showFAQ?: boolean }) {
+export function ContactBanner() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', country: '' });
   const [sent, setSent] = useState(false);
 
@@ -16,9 +15,7 @@ export function ContactBanner({ showFAQ = true }: { showFAQ?: boolean }) {
   };
 
   return (
-    <>
-      {showFAQ && <FAQ />}
-      <Section id="contact" className="py-10 bg-white">
+    <Section id="contact" className="py-10 bg-white">
         <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="bg-gradient-to-br from-[#300c8a] via-[#4518bc] to-[#5825da] rounded-3xl p-8 lg:p-12 text-white relative overflow-hidden">
           <div className="grid lg:grid-cols-12 gap-8 items-start relative z-10">
@@ -134,6 +131,5 @@ export function ContactBanner({ showFAQ = true }: { showFAQ?: boolean }) {
         </div>
       </div>
       </Section>
-    </>
   );
 }

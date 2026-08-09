@@ -616,7 +616,7 @@ export function AboutUsPage({ onNavigateHome }: AboutUsPageProps) {
         <UniversityPartners />
 
         {/* CONTACT BANNER EMBEDDED */}
-        <ContactBanner showFAQ={false} />
+        <ContactBanner />
 
       </div>
     </div>
